@@ -32,3 +32,9 @@ struct is_rvalue_ref : std::false_type {};
 
 template<typename T>
 struct is_rvalue_ref<T&&> : std::true_type {};
+
+template<typename T>
+struct is_const : std::false_type {};
+
+template<class T>
+struct is_const<const T> : std::true_type {};
